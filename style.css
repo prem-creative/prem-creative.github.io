@@ -77,7 +77,7 @@ figcaption{padding-top:12px;line-height:1.55}figcaption b{display:block;font-wei
 .top2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px clamp(24px,5vw,88px);align-items:end;margin-bottom:clamp(32px,4vw,60px)}.top2 p{font-size:1.125rem}
 
 /* จุดเริ่มต้น: จอหลักกับเพลย์ลิสต์ */
-.start{background:#17191c}
+.start{background:#0d1c2b}
 .tv{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:clamp(12px,1.6vw,24px);align-items:start}
 .side{display:grid;gap:clamp(12px,1.4vw,20px)}.side figcaption{padding-top:6px;font-size:1rem}
 .start .main figcaption{display:flex;gap:16px;align-items:baseline;font-size:1.25rem}.start .main figcaption>span{font-size:1rem}
