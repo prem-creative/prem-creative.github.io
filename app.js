@@ -3,6 +3,10 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const saver = navigator.connection?.saveData;
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+// มาจากหน้าอื่นให้ถึงจุดนั้นทันที หลังเปิดหน้าเสร็จแล้วค่อยเลื่อนแบบนุ่ม
+addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("go"), 300));
+{ const c = document.querySelector(".jump [aria-current]"); if (c) c.parentNode.scrollLeft = c.offsetLeft - (innerWidth - c.offsetWidth) / 2; }   // จอแคบ: เลื่อนแถบมาที่หมวดที่เปิดอยู่
+
 // ตัวอย่างเงียบ: ค้างเมาส์แล้วเล่น เล่นทีละอัน งานที่มีหลายคลิปจะสลับคลิปให้
 let live = null;
 function stop() {
@@ -117,7 +121,8 @@ function show(a) {
   $$("[data-step]", box).forEach((b) => { b.hidden = list.length < 2; b.disabled = !list[at + +b.dataset.step]; });
 }
 document.addEventListener("click", (ev) => {
-  const a = ev.target.closest("a[data-embed],a[data-video]");
+  // ปุ่ม ดูวิดีโอ (data-first) เปิดคลิปแรกของกลุ่มเดียวกัน
+  const a = ev.target.closest("[data-first]") ? ev.target.closest(".group")?.querySelector("a[data-embed],a[data-video]") : ev.target.closest("a[data-embed],a[data-video]");
   if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || location.protocol === "file:") return;
   ev.preventDefault();
   stop();
