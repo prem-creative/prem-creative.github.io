@@ -7,6 +7,36 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("go"), 300));
 { const c = document.querySelector(".jump [aria-current]"); if (c) c.parentNode.scrollLeft = c.offsetLeft - (innerWidth - c.offsetWidth) / 2; }   // จอแคบ: เลื่อนแถบมาที่หมวดที่เปิดอยู่
 
+// ปุ่มและตัวเลขตามตำแหน่งที่เลื่อนจริง ทั้งการปัดและการใช้แป้นพิมพ์
+for (const strip of $$(".gallery-strip")) {
+  const track = strip.querySelector(".reel-list");
+  const controls = strip.querySelector(".pager");
+  const [previous, next] = $$("button", controls);
+  const counter = controls.querySelector("output");
+  const frames = [...track.children];
+  let current = 0;
+  function updatePosition() {
+    controls.hidden = track.scrollWidth <= track.clientWidth + 1;
+    const distances = frames.map(frame => Math.abs(frame.offsetLeft - frames[0].offsetLeft - track.scrollLeft));
+    current = distances.indexOf(Math.min(...distances));
+    const position = String(current + 1).padStart(2, "0");
+    const total = String(frames.length).padStart(2, "0");
+    const text = position + " / " + total;
+    if (counter.textContent !== text) counter.textContent = text;
+    previous.disabled = current === 0;
+    next.disabled = current === frames.length - 1;
+  }
+  function move(step) {
+    const target = frames[current + step];
+    if (target) track.scrollTo({left: target.offsetLeft - frames[0].offsetLeft, behavior: calm ? "instant" : "smooth"});
+  }
+  previous.onclick = () => move(-1);
+  next.onclick = () => move(1);
+  track.addEventListener("scroll", updatePosition, {passive: true});
+  new ResizeObserver(updatePosition).observe(track);
+  updatePosition();
+}
+
 // ตัวอย่างเงียบ: ค้างเมาส์แล้วเล่น เล่นทีละอัน งานที่มีหลายคลิปจะสลับคลิปให้
 let live = null;
 function stop() {
@@ -34,7 +64,7 @@ function preview(el) {
     if (live !== me) return;
     vid.classList.add("on");
     el.classList.add("near");
-    if (!el.classList.contains("set")) label.textContent = matchMedia("(hover:hover)").matches ? "คลิกเพื่อเปิดเสียง" : "แตะเพื่อเปิดเสียง";
+    if (!el.closest(".commercial") && !el.classList.contains("set")) label.textContent = matchMedia("(hover:hover)").matches ? "คลิกเพื่อเปิดเสียง" : "แตะเพื่อเปิดเสียง";
     bar.style.setProperty("--d", `${vid.duration}s`);
     (el.querySelector(".cover") || el).append(bar);
   };
@@ -180,3 +210,30 @@ document.addEventListener("keydown", (ev) => {
   panel.open = false;
   panel.querySelector("summary").focus();
 });
+
+// บนจอเล็กเปิดอ่านประวัติทีละหัวข้อ จอกว้างเห็นทุกคอลัมน์
+const compactBio = matchMedia("(max-width:640px)");
+for (const [index, section] of $$(".facts > div").entries()) {
+  const heading = section.querySelector("h3");
+  const button = document.createElement("button");
+  const content = document.createElement("div");
+  content.id = "bio-" + index;
+  button.type = "button";
+  button.setAttribute("aria-controls", content.id);
+  while (heading.nextSibling) content.append(heading.nextSibling);
+  section.append(content);
+  let expanded = false;
+  function renderBio() {
+    content.hidden = compactBio.matches && !expanded;
+    button.setAttribute("aria-expanded", String(expanded));
+    if (compactBio.matches && !heading.contains(button)) {
+      button.append(...heading.childNodes);
+      heading.append(button);
+    } else if (!compactBio.matches && heading.contains(button)) {
+      button.replaceWith(...button.childNodes);
+    }
+  }
+  button.onclick = () => { expanded = !expanded; renderBio(); };
+  compactBio.addEventListener("change", renderBio);
+  renderBio();
+}
