@@ -64,7 +64,7 @@ function preview(el) {
     if (live !== me) return;
     vid.classList.add("on");
     el.classList.add("near");
-    if (!el.closest(".commercial") && !el.classList.contains("set")) label.textContent = matchMedia("(hover:hover)").matches ? "คลิกเพื่อเปิดเสียง" : "แตะเพื่อเปิดเสียง";
+    if (!el.closest(".commercial, .way-trailer") && !el.classList.contains("set")) label.textContent = matchMedia("(hover:hover)").matches ? "คลิกเพื่อเปิดเสียง" : "แตะเพื่อเปิดเสียง";
     bar.style.setProperty("--d", `${vid.duration}s`);
     (el.querySelector(".cover") || el).append(bar);
   };
