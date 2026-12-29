@@ -179,9 +179,50 @@ figcaption{padding-top:12px;line-height:1.55}figcaption b{display:block;font-wei
 .secret{border-block:1px solid var(--line)}.secret summary{padding-block:20px;font-size:1.1875rem}.secret summary span:not(.w){font-weight:400;opacity:.8;margin-left:.5em}.secret>div{padding-bottom:28px}
 .gallery{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px)}.gallery img{width:100%}.gallery figcaption{color:var(--muted);font-size:.9375rem;padding-top:8px}.gallery.g5{grid-template-columns:repeat(6,1fr)}.g5 figure{grid-column:span 2}.g5 figure:nth-child(-n+2){grid-column:span 3}
 /* ทรีตเมนต์ The Dreamers: เปิดเหมือนสูจิบัตร */
-.treat{background:#eadcd8;color:#33090e;padding:clamp(24px,5vw,80px)}.treat>header{max-width:46em}.treat>header>p:first-child{font-weight:600}.treat h2{font:italic 400 clamp(3rem,8.6vw,8rem)/1.02 var(--serif);letter-spacing:-.05em;color:#8d1022;margin-block:4px 18px}.core{font-size:clamp(1.375rem,2.4vw,2.125rem);font-weight:600;line-height:1.5;margin-bottom:10px}
-.act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(20px,3.4vw,56px);margin-top:clamp(36px,4.4vw,64px);padding-top:22px;border-top:2px solid #8d1022}.act header,.frames{grid-column:1/-1}.act header{display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline}.act header p{font:italic 400 1.25rem/1.6 var(--serif);color:#8d1022}.act h3{font-size:clamp(1.375rem,2.4vw,2.125rem)}
-.frames{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,16px)}.frames img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 35%}.plan h4{font-weight:600;font-size:1rem;color:#8d1022}.plan .ask{margin-top:4px}.treat footer{margin-top:36px;padding-top:18px;border-top:1px solid #33090e40;max-width:46em}
+.dara-context{margin-top:14px;font-size:1.125rem;text-wrap:pretty}
+.dara-info{margin-top:6px;color:#ffd9a8;font-size:.94rem}
+.dara-info span{display:inline-block}
+.d-daralai .band{padding-block:20px 28px}
+.dara-head{display:grid;grid-template-columns:1fr min(19vw,225px);gap:0 4vw;align-items:center}
+.dara-head img{grid-area:1/2/3/3;width:100%;box-shadow:0 12px 32px #0006}
+.dara-head .back{margin-bottom:4px}
+.dara-head h1{font-size:clamp(1.5rem,3vw,3rem);margin:0}
+.dara-head .dreamers{font-size:clamp(2rem,5vw,5rem)}
+.dara-head .role{max-width:100%;margin-top:10px}
+.detail.d-daralai>.wrap>.grid{margin-top:28px}
+.clip a.original{display:inline-block;margin-left:8px;background:none;font-size:.9375rem;text-decoration:underline;text-underline-offset:4px;vertical-align:bottom}
+.d-daralai .count{display:flex;align-items:baseline;gap:8px;margin-top:28px;flex-wrap:wrap}
+.d-daralai .count b{font-size:clamp(3rem,6vw,6rem)}
+.d-daralai .count small{align-self:center;max-width:27em;margin-left:2vw}
+.treat{background:#eadcd8;color:#33090e;padding:clamp(24px,3.5vw,56px)}
+.treat>header{max-width:46em}
+.treat h2{color:#8d1022;text-wrap:balance;margin-bottom:12px}
+.story-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 2vw;margin-top:28px}
+.act img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 35%}
+.act p[lang]{font:italic 1.15rem/1.5 var(--serif);color:#8d1022;margin-top:12px}
+.act h3{font-size:clamp(1.125rem,1.65vw,1.6rem);margin-bottom:6px}
+.act h3+p,.treat footer{font-size:.96rem}
+.act blockquote{margin:12px 0 0;color:#8d1022;font-weight:500}
+.treat footer{margin-top:24px;padding-top:14px;border-top:1px solid #33090e40}
+@media(max-width:900px){
+.story-acts{grid-template-columns:1fr}
+.d-daralai .count small{margin:0}
+.dara-head{grid-template-columns:minmax(0,1fr) 24%;row-gap:6px}
+.dara-head img{grid-row:1}
+.dara-head>div:last-child{grid-column:1/-1}
+.dara-head .dreamers{font-size:7.7vw}
+.dara-head h1{font-size:5.4vw}
+.dara-context{font-size:1rem}
+.d-daralai .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.clip a.original{display:block;width:fit-content;margin:4px 0}
+}
+@media(max-width:640px){
+.d-daralai .grid{grid-template-columns:1fr}
+.clip a.original{display:inline-block;margin:0 0 0 6px}
+#daralai .role{margin-top:0}
+#daralai .tell .acts{margin-top:12px}
+#daralai .dara-info{line-height:1.5}
+}
 .out{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;margin-top:28px}
 /* หน้าหมวด */
 .cat .jump{padding:0 0 clamp(28px,4vw,56px)}.jump [aria-current]{background:var(--ink);color:#111}
@@ -246,7 +287,7 @@ body{font-size:1rem;line-height:1.7}:root{--gap:36px}.wrap .tell>p,.top2 p,.me>d
 .gallery.g5{grid-template-columns:1fr 1fr}.g5 figure:nth-child(n){grid-column:auto}.g5 figure:first-child{grid-column:1/-1}
 .trio ul,.trio.bare ul,.trio.n2 ul{grid-template-columns:minmax(0,1fr)}.trio:not(.bare) li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 16px;grid-template-rows:auto 1fr}.trio li>img{grid-row:1/3;margin:0}
 .walk .pic{grid-template-columns:1fr}.walk>ol>li>div{grid-template-columns:2.2rem minmax(0,1fr)}
-.treat{margin-inline:calc(var(--gutter)*-1);padding:36px var(--gutter)}.treat h2{font-size:16vw}.act{grid-template-columns:1fr}
+.treat{margin-inline:calc(var(--gutter)*-1);padding:36px var(--gutter)}
 .two{grid-template-columns:1fr}.jobs li div{flex-wrap:wrap;gap:0 12px}.paper .sum{font-size:1.0625rem}.paper .name{font-size:1.5rem}.aw li{grid-template-columns:4rem 1fr}
 }
 @media(max-width:400px){.top .brand{font-size:1.0625rem}.top{gap:10px}.links{gap:12px}.links .btn{padding-inline:12px}}
