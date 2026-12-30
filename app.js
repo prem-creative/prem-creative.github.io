@@ -3,6 +3,34 @@ const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const saver = navigator.connection?.saveData;
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+// เปิดฉากเมื่อเห็นเกินครึ่งและหยุดอยู่สักครู่ ข้ามฉากที่ปัดผ่านเร็ว ๆ
+if (!calm && "IntersectionObserver" in window) {
+  const timers = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const {target, intersectionRatio} of entries) {
+      clearTimeout(timers.get(target));
+      timers.delete(target);
+      if (intersectionRatio >= .6) {
+        timers.set(target, setTimeout(() => {
+          timers.delete(target);
+          target.classList.add("playing");
+          observer.unobserve(target);
+        }, 110));
+      }
+    }
+  }, {threshold: .6});
+  for (const scene of $$(".fx")) {
+    if (scene.closest(".home")) {
+      scene.classList.add("ready");
+      observer.observe(scene);
+    }
+    scene.addEventListener("animationend", () => {
+      if (!scene.getAnimations({subtree:true}).some(a => a.playState === "running"))
+        scene.classList.add("done");
+    });
+  }
+}
+
 // มาจากหน้าอื่นให้ถึงจุดนั้นทันที หลังเปิดหน้าเสร็จแล้วค่อยเลื่อนแบบนุ่ม
 addEventListener("load", () => setTimeout(() => document.documentElement.classList.add("go"), 300));
 { const c = document.querySelector(".jump [aria-current]"); if (c) c.parentNode.scrollLeft = c.offsetLeft - (innerWidth - c.offsetWidth) / 2; }   // จอแคบ: เลื่อนแถบมาที่หมวดที่เปิดอยู่
@@ -236,4 +264,46 @@ for (const [index, section] of $$(".facts > div").entries()) {
   button.onclick = () => { expanded = !expanded; renderBio(); };
   compactBio.addEventListener("change", renderBio);
   renderBio();
+}
+
+// แสดงผลงานที่ลิงก์กลับมาถึง แม้จะอยู่ในรายการที่ย่อไว้บนมือถือ
+const wall = document.querySelector(".work-wall");
+if (wall) {
+  const toggle = document.querySelector(".wall-toggle");
+  const rest = [...wall.children].slice(2);
+  let expanded = false;
+  function renderWall() {
+    toggle.hidden = !compactBio.matches || !rest.length;
+    toggle.setAttribute("aria-expanded", String(expanded));
+    toggle.textContent = expanded ? "ย่อรายการ ↑" : "ดูอีก " + rest.length + " ผลงาน ↓";
+    rest.forEach(item => item.hidden = !toggle.hidden && !expanded);
+  }
+  function followWork() {
+    const item = document.getElementById(location.hash.slice(1));
+    if (rest.includes(item)) {
+      expanded = true;
+      renderWall();
+      item.scrollIntoView({behavior:"instant",block:"start"});
+    } else renderWall();
+  }
+  toggle.onclick = () => {
+    expanded = !expanded;
+    renderWall();
+    if (!expanded) wall.scrollIntoView({block:"start"});
+  };
+  compactBio.addEventListener("change", renderWall);
+  addEventListener("hashchange", followWork);
+  followWork();
+}
+for (const button of $$(".job-toggle")) {
+  const body = document.getElementById(button.getAttribute("aria-controls"));
+  let expanded = false;
+  function renderJob() {
+    button.hidden = !compactBio.matches;
+    body.hidden = !button.hidden && !expanded;
+    button.setAttribute("aria-expanded",String(expanded));
+  }
+  button.onclick = () => { expanded = !expanded; renderJob(); };
+  compactBio.addEventListener("change",renderJob);
+  renderJob();
 }
